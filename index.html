@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinCrime Tracker — Financial Crime Investigation System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="tooltip"></div>
+
+<div class="shell">
+
+  <!-- ─── Sidebar ──────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">▸ FINCRIME</div>
+      <div class="logo-name">CRIME<span>GRAPH</span></div>
+    </div>
+
+    <div class="nav-section-label">Investigation</div>
+    <a class="nav-item" id="nav-dashboard" onclick="navigate('dashboard')">
+      <span class="nav-icon">◈</span> Dashboard
+    </a>
+    <a class="nav-item" id="nav-transactions" onclick="navigate('transactions')">
+      <span class="nav-icon">⇄</span> Transactions
+    </a>
+    <a class="nav-item" id="nav-cases" onclick="navigate('cases')">
+      <span class="nav-icon">⬡</span> Case Linking
+    </a>
+    <a class="nav-item" id="nav-alerts" onclick="navigate('alerts')">
+      <span class="nav-icon">⚠</span> Alerts
+      <span class="nav-badge">8</span>
+    </a>
+
+    <div class="nav-section-label">System</div>
+    <a class="nav-item" onclick="">
+      <span class="nav-icon">🔒</span> Evidence Vault
+    </a>
+    <a class="nav-item" onclick="">
+      <span class="nav-icon">◎</span> Audit Trail
+    </a>
+
+    <div class="sidebar-footer">
+      <span class="status-dot"></span>SYSTEM ONLINE<br>
+      <span style="margin-top:4px;display:block">UNIT: CYBERCRIME CID</span>
+      <span>OFFICER: INV-0047</span>
+    </div>
+  </aside>
+
+  <!-- ─── Main ─────────────────────────────────── -->
+  <main class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="page-title">DASHBOARD — OVERVIEW</div>
+      <div class="topbar-time" id="clock">00:00:00 IST</div>
+      <div class="topbar-user">▸ INV-0047</div>
+    </div>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- PAGE: Dashboard                            -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="content page active" id="page-dashboard">
+
+      <!-- Stat Row -->
+      <div class="stats-grid">
+        <div class="stat-card red">
+          <div class="stat-label">High Risk Accounts</div>
+          <div class="stat-value">7</div>
+          <div class="stat-sub">↑ 2 since last week</div>
+        </div>
+        <div class="stat-card yellow">
+          <div class="stat-label">Active Cases</div>
+          <div class="stat-value">2</div>
+          <div class="stat-sub">₹45.2L under investigation</div>
+        </div>
+        <div class="stat-card cyan">
+          <div class="stat-label">Transactions Flagged</div>
+          <div class="stat-value">9</div>
+          <div class="stat-sub">of 12 total transactions</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label">Patterns Detected</div>
+          <div class="stat-value">8</div>
+          <div class="stat-sub">5 critical, 3 warning</div>
+        </div>
+      </div>
+
+      <!-- Spider Map + Timeline -->
+      <div class="main-side">
+
+        <div class="card" style="min-height:480px">
+          <div class="card-header">
+            <span class="card-title">🕸 Money Flow Spider Map</span>
+            <span style="margin-left:auto;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text-dim)">
+              ORIGIN: ACC001 · HOVER NODES FOR INFO
+            </span>
+          </div>
+          <div class="card-body" style="padding:0;height:440px;position:relative">
+            <canvas id="spiderCanvas" style="width:100%;height:100%"></canvas>
+            <!-- Legend -->
+            <div style="position:absolute;bottom:14px;left:14px;background:#020b12cc;border:1px solid var(--border);padding:8px 12px;border-radius:3px;font-family:'Share Tech Mono',monospace;font-size:10px;line-height:1.8">
+              <div><span style="color:#ff3366">●</span> Rapid Transfer</div>
+              <div><span style="color:#ffd700">●</span> Foreign Wire</div>
+              <div><span style="color:#ff8c00">●</span> Circular</div>
+              <div><span style="color:#00f5ff">●</span> Normal</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+
+          <!-- Money Trail -->
+          <div class="card">
+            <div class="card-header"><span class="card-title">📍 Money Trail — ACC001</span></div>
+            <div class="card-body">
+              <div class="timeline">
+                <div class="tl-item">
+                  <div class="tl-dot high"></div>
+                  <div class="tl-title">ACC001 → ACC002</div>
+                  <div class="tl-meta">₹9.5L · NEFT · 09:14</div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot high"></div>
+                  <div class="tl-title">ACC002 → ACC003</div>
+                  <div class="tl-meta">₹8.8L · RTGS · 09:22 (+8 min)</div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot high"></div>
+                  <div class="tl-title">ACC003 → ACC005 + ACC006</div>
+                  <div class="tl-meta">Split: ₹2.9L + ₹5.4L · 10:05</div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot med"></div>
+                  <div class="tl-title">ACC005/006 → ACC008 (UAE)</div>
+                  <div class="tl-meta">₹7.9L offshore · 14:30</div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot high"></div>
+                  <div class="tl-title">⚑ FINAL DESTINATION</div>
+                  <div class="tl-meta">UAE NBD · Foreign Account</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Risk Accounts -->
+          <div class="card">
+            <div class="card-header"><span class="card-title">🔴 Top Risk Accounts</span></div>
+            <div class="card-body" style="padding:10px">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Name</th><th>Risk</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">ACC008</td><td>Foreign Acc G</td><td><span class="badge high">HIGH</span></td></tr>
+                  <tr><td class="mono">ACC003</td><td>Shell Corp A</td><td><span class="badge high">HIGH</span></td></tr>
+                  <tr><td class="mono">ACC010</td><td>Phantom Traders</td><td><span class="badge high">HIGH</span></td></tr>
+                  <tr><td class="mono">ACC006</td><td>Ravi Logistics</td><td><span class="badge high">HIGH</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Recent Alerts on Dashboard -->
+      <div class="section-header">
+        <span class="section-title">Recent Alerts</span>
+        <div class="section-line"></div>
+        <a onclick="navigate('alerts')" style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--accent-cyan);cursor:pointer;white-space:nowrap">VIEW ALL →</a>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <div class="alert-item high">
+          <div class="alert-type"><span class="badge high">CRITICAL</span> Impossible Travel</div>
+          <div class="alert-meta">ACC001 · Chennai → Berlin · 31 min</div>
+          <div class="alert-amount">⚑ ATO</div>
+        </div>
+        <div class="alert-item high">
+          <div class="alert-type"><span class="badge high">CRITICAL</span> Rapid Chain Transfer</div>
+          <div class="alert-meta">3 hops in 8 min · ₹8.8L</div>
+          <div class="alert-amount">⚑ LAYER</div>
+        </div>
+        <div class="alert-item medium">
+          <div class="alert-type"><span class="badge medium">WARNING</span> Circular Transaction</div>
+          <div class="alert-meta">ACC001 → ACC007 → ACC001</div>
+          <div class="alert-amount">⚑ WASH</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- PAGE: Transactions                         -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="content page" id="page-transactions">
+
+      <div class="section-header">
+        <span class="section-title">Transaction Search & Filters</span>
+        <div class="section-line"></div>
+        <span id="result-count" style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text-dim)">12 records</span>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <div class="filter-label">Search Account / Name / Phone / IP</div>
+          <input class="filter-input" id="search-q" placeholder="e.g. ACC001, Rajiv, 9876…" oninput="searchTransactions()" />
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Flag</div>
+          <select class="filter-select" id="filter-flag" onchange="searchTransactions()">
+            <option value="">All Flags</option>
+            <option value="rapid">Rapid</option>
+            <option value="foreign">Foreign</option>
+            <option value="split">Split</option>
+            <option value="circular">Circular</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Method</div>
+          <select class="filter-select" id="filter-method" onchange="searchTransactions()">
+            <option value="">All Methods</option>
+            <option>NEFT</option><option>RTGS</option><option>IMPS</option><option>UPI</option><option>Wire</option>
+          </select>
+        </div>
+        <button class="btn btn-ghost" onclick="document.getElementById('search-q').value='';document.getElementById('filter-flag').value='';document.getElementById('filter-method').value='';searchTransactions()">Reset</button>
+      </div>
+
+      <div class="card">
+        <div class="card-body" style="padding:0;overflow-x:auto">
+          <table class="data-table" style="min-width:780px">
+            <thead>
+              <tr>
+                <th>TXN ID</th><th>FROM</th><th>TO</th><th>AMOUNT</th><th>METHOD</th><th>TIMESTAMP</th><th>FLAG</th>
+              </tr>
+            </thead>
+            <tbody id="txn-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Account Details -->
+      <div class="section-header" style="margin-top:22px">
+        <span class="section-title">Account Intelligence</span>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-body" style="padding:0;overflow-x:auto">
+          <table class="data-table" style="min-width:900px">
+            <thead>
+              <tr><th>ID</th><th>NAME</th><th>BANK</th><th>PHONE</th><th>IP ADDRESS</th><th>DEVICE</th><th>LOGIN HISTORY</th><th>RISK</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">ACC001</td><td>Rajiv Malhotra</td><td>SBI</td><td class="mono">9876543210</td><td class="mono" style="color:var(--risk-high)">103.21.58.14</td><td>iPhone 14</td><td><span class="case-tag linked">Chennai</span><span class="case-tag linked">Mumbai</span><span class="case-tag high" style="border-color:var(--risk-high);color:var(--risk-high);background:#ff336611">Berlin</span></td><td><span class="badge high">HIGH</span></td></tr>
+              <tr><td class="mono">ACC002</td><td>Priya Nair</td><td>HDFC</td><td class="mono" style="color:var(--risk-high)">9876543210</td><td class="mono" style="color:var(--risk-high)">103.21.58.14</td><td>Samsung S22</td><td><span class="case-tag linked">Chennai</span><span class="case-tag linked">Dubai</span></td><td><span class="badge high">HIGH</span></td></tr>
+              <tr><td class="mono">ACC003</td><td>Shell Corp A</td><td>Axis</td><td class="mono">8800112233</td><td class="mono" style="color:var(--risk-high)">45.88.21.99</td><td style="color:var(--risk-high)">Unknown</td><td><span class="case-tag high" style="border-color:var(--risk-high);color:var(--risk-high);background:#ff336611">VPN</span><span class="case-tag high" style="border-color:var(--risk-high);color:var(--risk-high);background:#ff336611">TOR</span></td><td><span class="badge high">HIGH</span></td></tr>
+              <tr><td class="mono">ACC004</td><td>Deepak Verma</td><td>PNB</td><td class="mono">9900223344</td><td class="mono">49.37.211.8</td><td>Redmi Note 11</td><td><span class="case-tag linked">Delhi</span></td><td><span class="badge medium">MED</span></td></tr>
+              <tr><td class="mono">ACC005</td><td>Sunita Kapoor</td><td>Kotak</td><td class="mono" style="color:var(--risk-high)">8800112233</td><td class="mono" style="color:var(--risk-high)">45.88.21.99</td><td>MacBook Pro</td><td><span class="case-tag linked">Mumbai</span><span class="case-tag linked">Singapore</span></td><td><span class="badge high">HIGH</span></td></tr>
+              <tr><td class="mono">ACC006</td><td>Ravi Logistics</td><td>ICICI</td><td class="mono" style="color:var(--risk-high)">7700334455</td><td class="mono" style="color:var(--risk-high)">92.118.160.44</td><td>Windows PC</td><td><span class="case-tag linked">Hyderabad</span><span class="case-tag linked">Dubai</span><span class="case-tag linked">London</span></td><td><span class="badge high">HIGH</span></td></tr>
+              <tr><td class="mono">ACC007</td><td>Meena Iyer</td><td>SBI</td><td class="mono">9800556677</td><td class="mono">49.37.211.8</td><td style="color:var(--risk-med)">Redmi Note 11</td><td><span class="case-tag linked">Chennai</span></td><td><span class="badge low">LOW</span></td></tr>
+              <tr><td class="mono">ACC010</td><td>Phantom Traders</td><td>YES</td><td class="mono" style="color:var(--risk-high)">7700334455</td><td class="mono" style="color:var(--risk-high)">92.118.160.44</td><td style="color:var(--risk-high)">Kali Linux</td><td><span class="case-tag high" style="border-color:var(--risk-high);color:var(--risk-high);background:#ff336611">TOR</span><span class="case-tag high" style="border-color:var(--risk-high);color:var(--risk-high);background:#ff336611">VPN</span></td><td><span class="badge high">HIGH</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Shared Signals -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
+        <div class="card">
+          <div class="card-header"><span class="card-title">📞 Shared Phone Numbers</span></div>
+          <div class="card-body">
+            <div class="alert-item high" style="margin-bottom:0">
+              <div class="alert-type"><span class="badge high">MATCH</span> 9876543210</div>
+              <div class="alert-meta">Shared by: ACC001 (Rajiv Malhotra) + ACC002 (Priya Nair)</div>
+            </div>
+            <div class="alert-item high" style="margin-top:8px">
+              <div class="alert-type"><span class="badge high">MATCH</span> 8800112233</div>
+              <div class="alert-meta">Shared by: ACC003 (Shell Corp A) + ACC005 (Sunita Kapoor)</div>
+            </div>
+            <div class="alert-item high" style="margin-top:8px">
+              <div class="alert-type"><span class="badge high">MATCH</span> 7700334455</div>
+              <div class="alert-meta">Shared by: ACC006 (Ravi Logistics) + ACC010 (Phantom Traders)</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">🌐 Shared IP Addresses</span></div>
+          <div class="card-body">
+            <div class="alert-item high">
+              <div class="alert-type"><span class="badge high">MATCH</span> 103.21.58.14</div>
+              <div class="alert-meta">ACC001 + ACC002 + ACC009 — Same ISP cluster</div>
+            </div>
+            <div class="alert-item high" style="margin-top:8px">
+              <div class="alert-type"><span class="badge high">MATCH</span> 45.88.21.99</div>
+              <div class="alert-meta">ACC003 + ACC005 — Known datacenter/proxy</div>
+            </div>
+            <div class="alert-item high" style="margin-top:8px">
+              <div class="alert-type"><span class="badge high">MATCH</span> 92.118.160.44</div>
+              <div class="alert-meta">ACC006 + ACC010 — Commercial VPN exit node</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- PAGE: Case Linking                         -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="content page" id="page-cases">
+
+      <div class="section-header">
+        <span class="section-title">Inter-Case Graph</span>
+        <div class="section-line"></div>
+        <span style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text-dim)">HOVER NODES FOR DETAILS</span>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <div class="card-body" style="padding:0">
+          <canvas id="caseGraphCanvas" style="width:100%"></canvas>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div>
+          <div class="section-header">
+            <span class="section-title">All Cases</span>
+            <div class="section-line"></div>
+          </div>
+          <div id="case-list"></div>
+        </div>
+        <div>
+          <div class="section-header">
+            <span class="section-title">Case Detail</span>
+            <div class="section-line"></div>
+          </div>
+          <div class="card" id="case-detail">
+            <div class="card-body">
+              <div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text-dim);text-align:center;padding:30px">
+                SELECT A CASE TO VIEW DETAILS
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Case Linking Matters -->
+      <div class="section-header" style="margin-top:22px">
+        <span class="section-title">Why Case Linking Is Critical</span>
+        <div class="section-line"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+        <div class="pattern-card warning">
+          <div class="pattern-name">📞 Shared Phone Numbers</div>
+          <div class="pattern-desc">The same phone number across multiple accounts links individuals across different crime cases — exposing a shared identity or operator.</div>
+        </div>
+        <div class="pattern-card warning">
+          <div class="pattern-name">🌐 Shared IP / Device</div>
+          <div class="pattern-desc">Multiple accounts logging in from the same IP or device fingerprint reveals a coordinated fraud ring even when names differ.</div>
+        </div>
+        <div class="pattern-card critical">
+          <div class="pattern-name">🏦 Shared Bank Accounts</div>
+          <div class="pattern-desc">When the same account appears in two separate cases it creates a bridge — allowing investigators to merge and escalate.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- PAGE: Alerts / Patterns                    -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="content page" id="page-alerts">
+
+      <div class="section-header">
+        <span class="section-title">Detected Suspicious Patterns</span>
+        <div class="section-line"></div>
+        <span style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--risk-high)">5 CRITICAL · 3 WARNING</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:18px">
+        <div id="alerts-list"></div>
+
+        <!-- Sidebar: Why we detect these -->
+        <div>
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-header"><span class="card-title">🔬 Why These Features?</span></div>
+            <div class="card-body" style="font-size:13px;color:var(--text-secondary);line-height:1.7">
+              <p style="margin-bottom:10px"><span style="color:var(--accent-cyan)">Impossible Travel</span> — A login from two cities physically hours apart within minutes = account compromise or identity fraud.</p>
+              <p style="margin-bottom:10px"><span style="color:var(--accent-cyan)">TOR / VPN Access</span> — Legitimate banking users don't route through anonymization networks. Criminals do to hide identity.</p>
+              <p style="margin-bottom:10px"><span style="color:var(--accent-cyan)">Rapid Transfer</span> — Real transactions take time. Sub-10-minute chains through 3+ accounts indicate automated laundering scripts.</p>
+              <p style="margin-bottom:10px"><span style="color:var(--accent-cyan)">Smurfing</span> — Breaking large amounts into smaller chunks is a classic technique to avoid ₹10L+ RBI reporting thresholds.</p>
+              <p><span style="color:var(--accent-cyan)">Circular Transfers</span> — Money returning to origin after washing through accounts creates the illusion of legitimate business income.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><span class="card-title">🔒 Evidence Integrity</span></div>
+            <div class="card-body">
+              <div style="margin-bottom:10px">
+                <div class="filter-label" style="margin-bottom:4px">SHA-256 Log Hash</div>
+                <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--accent-green);word-break:break-all;line-height:1.6">
+                  a3f9d1e8c2b47…<br>…3e5f9a1d0c2b4
+                </div>
+              </div>
+              <div style="margin-bottom:10px">
+                <div class="filter-label" style="margin-bottom:4px">Audit Trail</div>
+                <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text-secondary)">
+                  Immutable · Court-admissible
+                </div>
+              </div>
+              <div>
+                <div class="filter-label" style="margin-bottom:6px">Chain of Custody</div>
+                <div class="tl-dot ok" style="position:static;display:inline-block;margin-right:6px"></div>
+                <span style="font-size:12px;color:var(--risk-low)">VERIFIED INTACT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extra: ATO + Zero Trust -->
+      <div class="section-header" style="margin-top:22px">
+        <span class="section-title">Advanced Detection Modules</span>
+        <div class="section-line"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+        <div class="pattern-card critical">
+          <div class="pattern-name">🕵 Account Takeover (ATO)</div>
+          <div class="pattern-desc">Detected: Password reset + transfer within 5 min on ACC001. New device + high-value RTGS. Login via VPN immediately after reset.</div>
+          <div class="pattern-accounts"><span class="acc-chip">ACC001</span><span class="acc-chip">ACC003</span></div>
+        </div>
+        <div class="pattern-card warning">
+          <div class="pattern-name">🌍 Zero Trust Device Check</div>
+          <div class="pattern-desc">ACC006 accessed from 3 different device fingerprints in 48 hrs. Policy: same account, new unknown device → flag + step-up auth required.</div>
+          <div class="pattern-accounts"><span class="acc-chip">ACC006</span><span class="acc-chip">ACC010</span></div>
+        </div>
+        <div class="pattern-card critical">
+          <div class="pattern-name">🔐 Encryption Status</div>
+          <div class="pattern-desc">All transaction logs hashed with SHA-256. Audit trail stored in append-only ledger. Evidence is tamper-evident and court-admissible.</div>
+          <div class="pattern-accounts"><span class="acc-chip" style="border-color:var(--risk-low);color:var(--risk-low)">VERIFIED</span></div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
